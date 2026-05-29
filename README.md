@@ -4,7 +4,21 @@ A Django web application with user authentication (login & registration) and MyS
 
 ---
 
-## 🚀 Features
+## � Project Description
+
+- Full-stack Django web application designed for managing student and course information
+- Implemented secure user registration and login functionality with session management
+- Integrated MySQL database for persistent data storage
+- Developed CRUD operations for student and course management
+- Built with Django ORM for efficient database operations
+- Created responsive HTML templates for user interface
+- Implemented admin dashboard for system administration
+- Demonstrates proficiency in backend development and database design
+- Showcases expertise in user authentication and MVC architecture
+
+---
+
+## �🚀 Features
 
 - 🏠 Landing page  
 - 🧑 User registration  
