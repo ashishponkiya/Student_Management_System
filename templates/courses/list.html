@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Courses | Student Management System{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Courses</h1>
+</div>
+
+<div class="card">
+  <form method="get" class="form-inline">
+    <input type="text" name="search" value="{{ search_query }}" placeholder="Search code or title..." />
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'course-list' %}" class="btn btn-secondary">Reset</a>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Title</th>
+        <th>Credits</th>
+        <th>Instructor</th>
+        <th>Seats</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for course in courses %}
+      <tr>
+        <td><a href="{% url 'course-detail' course.pk %}">{{ course.code }}</a></td>
+        <td>{{ course.title }}</td>
+        <td>{{ course.credits }}</td>
+        <td>{{ course.instructor.get_full_name|default:course.instructor.username|default:"TBA" }}</td>
+        <td>
+          {{ course.num_enrolled }} / {{ course.capacity }}
+          {% if course.num_enrolled >= course.capacity %}
+          <span class="badge badge-full">FULL</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="muted">No courses found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

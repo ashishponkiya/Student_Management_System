@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Student Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <nav class="navbar">
+    <a class="brand" href="{% url 'dashboard' %}">Student Management System</a>
+    <div class="nav-links">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'student-list' %}">Students</a>
+      <a href="{% url 'course-list' %}">Courses</a>
+      <a href="{% url 'enrollment-list' %}">Enrollments</a>
+      <a href="/api/docs/" target="_blank" rel="noopener">API Docs</a>
+      <span class="badge badge-role">{{ user.username }} ({{ user.role }})</span>
+      <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+    </div>
+  </nav>
+  {% endif %}
+
+  <main class="container">
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li class="message {{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    Student Management System &middot; Django 5 + DRF + PostgreSQL
+  </footer>
+</body>
+</html>

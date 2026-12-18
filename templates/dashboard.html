@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Management System{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <span class="muted">Signed in as <strong>{{ user.username }}</strong> ({{ user.role }})</span>
+</div>
+
+<div class="grid">
+  {% if is_staff %}
+  <div class="card">
+    <p class="stat-label">Total Students</p>
+    <p class="stat-value">{{ student_count }}</p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Active Students</p>
+    <p class="stat-value">{{ active_student_count }}</p>
+  </div>
+  {% endif %}
+  <div class="card">
+    <p class="stat-label">Courses</p>
+    <p class="stat-value">{{ course_count }}</p>
+  </div>
+  <div class="card">
+    <p class="stat-label">{% if is_staff %}Total Enrollments{% else %}My Enrollments{% endif %}</p>
+    <p class="stat-value">{{ enrollment_count }}</p>
+  </div>
+</div>
+
+{% if not is_staff and student_profile %}
+<div class="card">
+  <h2 style="margin-top:0;">My Profile</h2>
+  <p>
+    <strong>{{ student_profile.name }}</strong> ({{ student_profile.student_id }}) &middot;
+    {{ student_profile.email }} &middot;
+    <a href="{% url 'student-detail' student_profile.pk %}">View profile</a>
+  </p>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="page-header">
+    <h2 style="margin:0; font-size:1.15rem;">Recent Enrollments</h2>
+    <a href="{% url 'enrollment-list' %}" class="btn">Manage Enrollments</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Enrolled On</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enrollment in recent_enrollments %}
+        <tr>
+          <td><a href="{% url 'student-detail' enrollment.student.pk %}">{{ enrollment.student.name }}</a></td>
+          <td><a href="{% url 'course-detail' enrollment.course.pk %}">{{ enrollment.course.code }} - {{ enrollment.course.title }}</a></td>
+          <td>{{ enrollment.enrolled_on }}</td>
+          <td>{{ enrollment.grade|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="muted">No enrollments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

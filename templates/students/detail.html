@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} | Student Management System{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ student.name }}</h1>
+  <a href="{% url 'student-list' %}" class="btn btn-secondary">Back to Students</a>
+</div>
+
+<div class="card">
+  <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+  <p><strong>Email:</strong> {{ student.email }}</p>
+  <p><strong>Phone:</strong> {{ student.phone|default:"-" }}</p>
+  <p><strong>Date of Birth:</strong> {{ student.date_of_birth|default:"-" }}</p>
+  <p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+  <p>
+    <strong>Status:</strong>
+    <span class="badge badge-{{ student.status|lower }}">{{ student.status }}</span>
+  </p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Enrollments</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Credits</th>
+          <th>Enrolled On</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+          <td><a href="{% url 'course-detail' enrollment.course.pk %}">{{ enrollment.course.code }} - {{ enrollment.course.title }}</a></td>
+          <td>{{ enrollment.course.credits }}</td>
+          <td>{{ enrollment.enrolled_on }}</td>
+          <td>{{ enrollment.grade|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="muted">No enrollments for this student.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ course.code }} | Student Management System{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ course.code }} - {{ course.title }}</h1>
+  <a href="{% url 'course-list' %}" class="btn btn-secondary">Back to Courses</a>
+</div>
+
+<div class="card">
+  <p>{{ course.description|default:"No description provided." }}</p>
+  <p><strong>Credits:</strong> {{ course.credits }}</p>
+  <p><strong>Instructor:</strong> {{ course.instructor.get_full_name|default:course.instructor.username|default:"TBA" }}</p>
+  <p>
+    <strong>Capacity:</strong> {{ course.enrolled_count }} / {{ course.capacity }}
+    ({{ course.available_seats }} seats available)
+    {% if course.is_full %}<span class="badge badge-full">FULL</span>{% endif %}
+  </p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Enrolled Students</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Name</th>
+          <th>Enrolled On</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+          <td><a href="{% url 'student-detail' enrollment.student.pk %}">{{ enrollment.student.student_id }}</a></td>
+          <td>{{ enrollment.student.name }}</td>
+          <td>{{ enrollment.enrolled_on }}</td>
+          <td>{{ enrollment.grade|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="muted">No enrollments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
