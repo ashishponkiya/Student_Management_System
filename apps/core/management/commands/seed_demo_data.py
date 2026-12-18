@@ -156,7 +156,8 @@ class Command(BaseCommand):
                     enrollment = enroll_student(
                         student=student,
                         course=course,
-                        enrolled_on=base_enrollment_date + timedelta(days=s_idx + offset),
+                        enrolled_on=base_enrollment_date
+                        + timedelta(days=s_idx + offset),
                         actor=admin_user,
                     )
                     grade = GRADES[(s_idx + offset) % len(GRADES)]

@@ -201,7 +201,9 @@ def enrollment_view(request):
 
         action = request.POST.get("action", "enroll")
         if action == "drop":
-            enrollment = get_object_or_404(Enrollment, pk=request.POST.get("enrollment_id"))
+            enrollment = get_object_or_404(
+                Enrollment, pk=request.POST.get("enrollment_id")
+            )
             drop_enrollment(enrollment=enrollment, actor=user)
             messages.success(request, "Enrollment removed.")
             return redirect("enrollment-list")

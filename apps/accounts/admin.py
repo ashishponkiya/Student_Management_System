@@ -23,6 +23,4 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = BaseUserAdmin.fieldsets + (
         ("Role & Audit", {"fields": ("role", "created_at", "updated_at")}),
     )
-    add_fieldsets = BaseUserAdmin.add_fieldsets + (
-        ("Role", {"fields": ("role",)}),
-    )
+    add_fieldsets = BaseUserAdmin.add_fieldsets + (("Role", {"fields": ("role",)}),)

@@ -1,7 +1,8 @@
 """Tests for the web UI pages, health check, and OpenAPI schema."""
 
-import pytest
 from django.urls import reverse
+
+import pytest
 
 from tests.factories import CourseFactory, EnrollmentFactory, StudentFactory
 

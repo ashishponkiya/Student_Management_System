@@ -1,12 +1,18 @@
 """API tests for students, courses, and enrollments."""
 
-import pytest
 from django.urls import reverse
+
+import pytest
 
 from apps.courses.models import Course
 from apps.enrollments.models import Enrollment
 from apps.students.models import Student
-from tests.factories import CourseFactory, EnrollmentFactory, StudentFactory, UserFactory
+from tests.factories import (
+    CourseFactory,
+    EnrollmentFactory,
+    StudentFactory,
+    UserFactory,
+)
 
 
 @pytest.mark.django_db
@@ -40,7 +46,9 @@ class TestStudentsAPI:
 
         # Cannot create or delete student profiles
         assert (
-            student_client.post(reverse("api:student-list"), {}, format="json").status_code
+            student_client.post(
+                reverse("api:student-list"), {}, format="json"
+            ).status_code
             == 403
         )
         assert (
@@ -67,7 +75,9 @@ class TestStudentsAPI:
         assert create_resp.data["student_id"] == "STU8001"
         sid = create_resp.data["id"]
 
-        filter_resp = staff_client.get(reverse("api:student-list"), {"status": "ACTIVE"})
+        filter_resp = staff_client.get(
+            reverse("api:student-list"), {"status": "ACTIVE"}
+        )
         assert filter_resp.status_code == 200
         assert filter_resp.data["count"] >= 1
 
@@ -86,7 +96,9 @@ class TestCoursesAPI:
         course = CourseFactory()
         assert student_client.get(reverse("api:course-list")).status_code == 200
         assert (
-            student_client.get(reverse("api:course-detail", args=[course.id])).status_code
+            student_client.get(
+                reverse("api:course-detail", args=[course.id])
+            ).status_code
             == 200
         )
         assert (
@@ -195,7 +207,9 @@ class TestEnrollmentsAPI:
         assert list_resp.data["results"][0]["id"] == own.id
 
         assert (
-            student_client.get(reverse("api:enrollment-detail", args=[other.id])).status_code
+            student_client.get(
+                reverse("api:enrollment-detail", args=[other.id])
+            ).status_code
             == 404
         )
         assert (

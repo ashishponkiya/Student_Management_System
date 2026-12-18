@@ -50,9 +50,7 @@ def enroll_student(
             details={"course_code": locked_course.code},
         )
 
-    if Enrollment.objects.filter(
-        student=locked_student, course=locked_course
-    ).exists():
+    if Enrollment.objects.filter(student=locked_student, course=locked_course).exists():
         logger.warning(
             "enrollment_rejected_duplicate",
             extra={

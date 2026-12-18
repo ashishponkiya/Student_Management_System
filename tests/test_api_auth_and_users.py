@@ -1,7 +1,8 @@
 """API tests for authentication and admin-only user management."""
 
-import pytest
 from django.urls import reverse
+
+import pytest
 
 from apps.accounts.models import User
 from tests.factories import UserFactory
@@ -90,7 +91,9 @@ class TestUsersAPI:
         assert list_resp.status_code == 200
         assert list_resp.data["count"] >= 2
 
-    def test_staff_and_student_cannot_access_users_api(self, staff_client, student_user):
+    def test_staff_and_student_cannot_access_users_api(
+        self, staff_client, student_user
+    ):
         assert staff_client.get(reverse("api:user-list")).status_code == 403
 
         staff_client.force_authenticate(user=student_user)

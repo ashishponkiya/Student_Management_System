@@ -2,8 +2,9 @@
 
 from datetime import date
 
-import factory
 from django.contrib.auth import get_user_model
+
+import factory
 
 from apps.courses.models import Course
 from apps.enrollments.models import Enrollment
